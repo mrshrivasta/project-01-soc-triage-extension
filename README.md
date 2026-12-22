@@ -113,3 +113,28 @@ See **[`docs/BLOG_POST.md`](docs/BLOG_POST.md)** for the complete technical deep
 
 ## Security Note
 This repository intentionally contains **zero credentials, project IDs, or PII**. All cloud identifiers are parameterized via `.env` (gitignored).
+
+---
+
+## Season 17 Skill-Ville Challenge extension — SOC Alert Triage
+
+This fork extends Project 1 by retargeting the churn/revenue workflow at
+security-operations alert triage, with my own dataset.
+
+| What | Where |
+|---|---|
+| Agent Skill | `.agents/skills/soc-triage-dsa/SKILL.md` |
+| Dataset (20,000 SOC alerts) | `extension/data/soc_alerts.csv` |
+| Analytics views | `extension/sql/01_views.sql` |
+| Full write-up | `docs/BLOG_POST.md` (also PDF + DOCX in `extension/blog/`) |
+
+**Results:** BQML logistic-regression escalation classifier, ROC AUC 0.759,
+recall 0.720 against a ~40% escalation base rate. Scored triage queue with a
+documented threshold/recall trade-off (recommended cut-off 0.3: 73.2% of the
+queue, 88.1% true-positive recall).
+
+**Reproduce:** run `infra/01_enable_apis_and_iam.sh`, then
+`infra/02_load_bigquery_dataset.sh`, then the SQL and BQML steps in
+`docs/BLOG_POST.md`.
+
+— Karanam Shrivasta ([mrshrivasta](https://github.com/mrshrivasta))
